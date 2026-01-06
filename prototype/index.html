@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>念經打怪 - Chanting Quest | 雛形預覽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Refined Color Palette */
+            --color-primary: #7B3F00;
+            --color-primary-dark: #4A2600;
+            --color-primary-light: #9E5A1A;
+            --color-primary-glow: rgba(155, 89, 26, 0.4);
+
+            --color-gold: #F5C842;
+            --color-gold-light: #FFE066;
+            --color-gold-dark: #C9A227;
+            --color-gold-glow: rgba(245, 200, 66, 0.3);
+
+            --color-success: #2D8B4E;
+            --color-success-light: #4CAF50;
+            --color-danger: #C41E3A;
+            --color-danger-light: #E53E3E;
+            --color-info: #3B82F6;
+            --color-info-light: #60A5FA;
+            --color-disabled: #A0A0A0;
+
+            /* Sophisticated Background */
+            --color-bg: linear-gradient(180deg, #FDF6E3 0%, #F5E6C8 100%);
+            --color-bg-solid: #FAF3E0;
+            --color-card: rgba(255, 252, 245, 0.95);
+            --color-card-hover: rgba(255, 255, 255, 0.98);
+            --color-divider: rgba(139, 69, 19, 0.12);
+            --color-divider-light: rgba(139, 69, 19, 0.06);
+
+            /* Text with better hierarchy */
+            --color-text-primary: #2D2A26;
+            --color-text-secondary: #5C5650;
+            --color-text-hint: #8A8480;
+            --color-text-light: #B8B0A8;
+
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.08);
+            --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-glow: 0 0 20px var(--color-primary-glow);
+
+            /* Transitions */
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 50%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-md);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Phone Frame - Premium Device Look */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--color-bg);
+            background: linear-gradient(180deg, #FDF6E3 0%, #F5E6C8 100%);
+            border-radius: 44px;
+            overflow: hidden;
+            position: relative;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 25px 60px rgba(0, 0, 0, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Notch - More Refined */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 32px;
+            background: #1a1a2e;
+            border-radius: 0 0 22px 22px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .notch::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+        }
+
+        /* Screen Container */
+        .screen-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-top: 44px;
+            padding-bottom: 34px;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* ===== BATTLE PAGE ===== */
+
+        /* Status Bar - Glass Morphism */
+        .status-bar {
+            padding: var(--spacing-md);
+            background: linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(255, 252, 245, 0.85) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-divider-light);
+        }
+
+        .status-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+            color: white;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(123, 63, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .player-title {
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .gold-display {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 250, 230, 0.9) 100%);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .gold-display:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md), 0 0 15px var(--color-gold-glow);
+            border-color: var(--color-gold);
+        }
+
+        .gold-display:active {
+            transform: translateY(0);
+        }
+
+        .gold-amount {
+            font-weight: 700;
+            font-size: 14px;
+            background: linear-gradient(135deg, var(--color-gold-dark) 0%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* EXP Bar - Enhanced */
+        .exp-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exp-bar {
+            flex: 1;
+            height: 10px;
+            background: linear-gradient(180deg, #D8D8D8 0%, #E8E8E8 100%);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: var(--shadow-inner), 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+
+        .exp-bar::before {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            right: 1px;
+            height: 3px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .exp-fill {
+            height: 100%;
+            background: linear-gradient(180deg, var(--color-info-light) 0%, var(--color-info) 50%, #2563EB 100%);
+            border-radius: 5px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+        }
+
+        .exp-fill::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            right: 4px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            border-radius: 2px;
+        }
+
+        .exp-text {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text-hint);
+            min-width: 85px;
+            text-align: right;
+            letter-spacing: 0.2px;
+        }
+
+        /* Monster Area - Ambient Background */
+        .monster-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+            position: relative;
+            background: radial-gradient(ellipse at center bottom, rgba(123, 63, 0, 0.03) 0%, transparent 70%);
+        }
+
+        .quick-icons {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            display: flex;
+            gap: 10px;
+        }
+
+        .quick-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 245, 0.9) 100%);
+            border: 1px solid var(--color-divider);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+            font-size: 16px;
+        }
+
+        .quick-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: white;
+        }
+
+        .quick-icon:active {
+            transform: translateY(0);
+        }
+
+        .monster-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .monster-emoji {
+            font-size: 100px;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+            user-select: none;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+        }
+
+        .monster-emoji.shake {
+            animation: shake 0.12s ease-in-out;
+        }
+
+        .monster-emoji.defeat {
+            animation: defeat 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-6px) rotate(-2deg); }
+            75% { transform: translateX(6px) rotate(2deg); }
+        }
+
+        @keyframes defeat {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15)); }
+            30% { transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 30px rgba(255, 200, 0, 0.5)); }
+            100% { opacity: 0; transform: scale(0) rotate(-10deg); filter: drop-shadow(0 0 0 transparent); }
+        }
+
+        .monster-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Monster HP Bar - Premium */
+        .hp-container {
+            width: 220px;
+            margin-top: 10px;
+        }
+
+        .hp-bar {
+            height: 14px;
+            background: linear-gradient(180deg, #C8C8C8 0%, #E0E0E0 50%, #D0D0D0 100%);
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: var(--shadow-inner), 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+
+        .hp-fill {
+            height: 100%;
+            background: linear-gradient(180deg, #FF6B6B 0%, var(--color-danger) 50%, #A31530 100%);
+            border-radius: 7px;
+            transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 0 12px rgba(196, 30, 58, 0.4);
+        }
+
+        .hp-fill::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            right: 6px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            border-radius: 2px;
+        }
+
+        .hp-text {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Monster Dialogue - Speech Bubble */
+        .monster-dialogue {
+            margin-top: 16px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 252, 245, 0.95) 100%);
+            border-radius: 18px;
+            border: 1px solid var(--color-divider);
+            position: relative;
+            max-width: 240px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .monster-dialogue::before {
+            content: '';
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 9px solid var(--color-divider);
+        }
+
+        .monster-dialogue::after {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 7px solid rgba(255, 255, 255, 0.98);
+        }
+
+        .dialogue-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            text-align: center;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Damage Numbers Container */
+        .damage-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .damage-number {
+            position: absolute;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--color-danger);
+            text-shadow:
+                0 0 10px rgba(196, 30, 58, 0.5),
+                2px 2px 0 white,
+                -2px -2px 0 white,
+                2px -2px 0 white,
+                -2px 2px 0 white;
+            animation: floatUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            pointer-events: none;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.3) rotate(-5deg);
+            }
+            15% {
+                transform: translateY(-8px) scale(1.3) rotate(3deg);
+            }
+            30% {
+                transform: translateY(-15px) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-70px) scale(0.9) rotate(-2deg);
+            }
+        }
+
+        /* Battle Area - Refined */
+        .battle-area {
+            padding: var(--spacing-lg);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(123, 63, 0, 0.02) 100%);
+        }
+
+        /* Chant Button - Premium 3D */
+        .chant-button {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(180deg,
+                #B8651A 0%,
+                var(--color-primary-light) 15%,
+                var(--color-primary) 50%,
+                var(--color-primary-dark) 100%);
+            border: none;
+            border-radius: 30px;
+            box-shadow:
+                0 10px 0 var(--color-primary-dark),
+                0 10px 20px rgba(74, 38, 0, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.15),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chant-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+            border-radius: 30px 30px 50% 50%;
+            pointer-events: none;
+        }
+
+        .chant-button:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 13px 0 var(--color-primary-dark),
+                0 13px 25px rgba(74, 38, 0, 0.5),
+                inset 0 2px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+                0 0 30px var(--color-primary-glow);
+        }
+
+        .chant-button:active, .chant-button.pressed {
+            transform: translateY(5px);
+            box-shadow:
+                0 5px 0 var(--color-primary-dark),
+                0 5px 10px rgba(74, 38, 0, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .chant-icon {
+            font-size: 44px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .chant-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 4px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .chant-damage {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Total Chants - Refined */
+        .total-chants {
+            margin-top: 20px;
+            color: var(--color-text-hint);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .chant-count {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 15px;
+        }
+
+        /* ===== TAB BAR - Premium Navigation ===== */
+        .tab-bar {
+            display: flex;
+            background: linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(255, 252, 245, 1) 100%);
+            border-top: 1px solid var(--color-divider-light);
+            padding: 8px 0 4px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            border-radius: var(--radius-md);
+            margin: 0 4px;
+        }
+
+        .tab-item:hover {
+            background: rgba(123, 63, 0, 0.05);
+        }
+
+        .tab-item.active {
+            background: rgba(123, 63, 0, 0.08);
+        }
+
+        .tab-item.active .tab-icon {
+            transform: scale(1.1);
+        }
+
+        .tab-item.active .tab-icon,
+        .tab-item.active .tab-label {
+            color: var(--color-primary);
+        }
+
+        .tab-item:not(.active) .tab-icon,
+        .tab-item:not(.active) .tab-label {
+            opacity: 0.45;
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            transition: transform var(--transition-fast);
+        }
+
+        .tab-label {
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 3px;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.2px;
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: 2px;
+            right: 50%;
+            transform: translateX(14px);
+            background: linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger) 100%);
+            color: white;
+            font-size: 9px;
+            font-weight: 600;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            box-shadow: 0 2px 6px rgba(196, 30, 58, 0.35);
+            border: 2px solid rgba(255, 252, 245, 0.9);
+        }
+
+        /* ===== MODALS - Premium Dialog ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: overlayIn 0.2s ease-out;
+        }
+
+        @keyframes overlayIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 252, 245, 0.98) 100%);
+            border-radius: 24px;
+            padding: 28px;
+            width: 320px;
+            max-width: 90%;
+            animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-gold), var(--color-primary));
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon {
+            font-size: 56px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-content {
+            margin-bottom: 24px;
+        }
+
+        .level-up-display {
+            text-align: center;
+        }
+
+        .new-level {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 2px 4px rgba(123, 63, 0, 0.2));
+        }
+
+        .new-title {
+            font-size: 17px;
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .unlock-list {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(123, 63, 0, 0.06) 0%, rgba(123, 63, 0, 0.03) 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-divider-light);
+        }
+
+        .unlock-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+            color: white;
+            box-shadow: 0 4px 0 var(--color-primary-dark), 0 6px 15px rgba(74, 38, 0, 0.25);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 0 var(--color-primary-dark), 0 8px 20px rgba(74, 38, 0, 0.3);
+        }
+
+        .btn-primary:active {
+            box-shadow: 0 2px 0 var(--color-primary-dark), 0 3px 8px rgba(74, 38, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 252, 245, 0.9) 100%);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(123, 63, 0, 0.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary::before {
+            display: none;
+        }
+
+        /* ===== OFFLINE MODAL ===== */
+        .offline-stats {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        .reward-section {
+            background: var(--color-bg);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .reward-row {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .reward-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .reward-icon {
+            font-size: 20px;
+        }
+
+        .reward-text {
+            font-weight: 600;
+        }
+
+        .reward-text.gold {
+            color: var(--color-gold-dark);
+        }
+
+        .reward-text.exp {
+            color: var(--color-info);
+        }
+
+        .btn-ad {
+            background: var(--color-card);
+            border: 2px solid var(--color-divider);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* ===== SHOP PAGE ===== */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md);
+            background: var(--color-card);
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .shop-tabs {
+            display: flex;
+            padding: var(--spacing-sm) var(--spacing-md);
+            gap: var(--spacing-sm);
+            background: var(--color-card);
+        }
+
+        .shop-tab {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--color-divider);
+            background: transparent;
+        }
+
+        .shop-tab.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .shop-item {
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--color-divider);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .shop-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .shop-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .shop-item.owned {
+            opacity: 0.7;
+        }
+
+        .item-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .item-effect {
+            font-size: 12px;
+            color: var(--color-success);
+            margin-top: 4px;
+        }
+
+        .item-price {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--color-gold-dark);
+        }
+
+        .item-lock {
+            font-size: 12px;
+            color: var(--color-text-hint);
+            margin-top: var(--spacing-sm);
+        }
+
+        .item-owned {
+            color: var(--color-success);
+            font-size: 12px;
+            margin-top: var(--spacing-sm);
+        }
+
+        /* ===== INVENTORY PAGE ===== */
+        .inventory-header {
+            padding: var(--spacing-md);
+            background: var(--color-card);
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .attack-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: var(--color-bg);
+            border-radius: var(--radius-sm);
+        }
+
+        .attack-label {
+            color: var(--color-text-secondary);
+        }
+
+        .attack-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-danger);
+        }
+
+        .inventory-list {
+            padding: var(--spacing-md);
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: var(--color-text-hint);
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-sm);
+        }
+
+        .inventory-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+            border: 1px solid var(--color-divider);
+        }
+
+        .inventory-item.equipped {
+            border-color: var(--color-primary);
+            background: linear-gradient(90deg, rgba(139, 69, 19, 0.1) 0%, var(--color-card) 100%);
+        }
+
+        .inv-icon {
+            font-size: 36px;
+            margin-right: var(--spacing-md);
+        }
+
+        .inv-info {
+            flex: 1;
+        }
+
+        .inv-name {
+            font-weight: 600;
+        }
+
+        .inv-effect {
+            font-size: 12px;
+            color: var(--color-success);
+        }
+
+        .inv-action {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .inv-action.equip {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .inv-action.unequip {
+            background: var(--color-divider);
+            color: var(--color-text-secondary);
+        }
+
+        /* ===== ACHIEVEMENTS PAGE ===== */
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+            border: 1px solid var(--color-divider);
+        }
+
+        .achievement-item.completed {
+            background: linear-gradient(90deg, rgba(34, 139, 34, 0.1) 0%, var(--color-card) 100%);
+        }
+
+        .achievement-item.claimable {
+            border-color: var(--color-gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
+        }
+
+        .ach-icon {
+            font-size: 32px;
+            margin-right: var(--spacing-md);
+        }
+
+        .ach-info {
+            flex: 1;
+        }
+
+        .ach-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .ach-check {
+            color: var(--color-success);
+        }
+
+        .ach-desc {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .ach-progress {
+            margin-top: var(--spacing-xs);
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .ach-progress-fill {
+            height: 100%;
+            background: var(--color-success);
+            border-radius: 2px;
+        }
+
+        .ach-reward {
+            font-size: 12px;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+        }
+
+        .ach-action {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+            background: var(--color-gold);
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .ach-claimed {
+            color: var(--color-text-hint);
+            font-size: 12px;
+        }
+
+        /* ===== MORE MENU ===== */
+        .more-menu {
+            padding: var(--spacing-md);
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+            border: 1px solid var(--color-divider);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover {
+            background: var(--color-bg);
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            margin-right: var(--spacing-md);
+        }
+
+        .menu-label {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .menu-badge {
+            background: var(--color-danger);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .menu-arrow {
+            color: var(--color-text-hint);
+        }
+
+        /* ===== CHANT BUTTON STYLES - Refined Selector ===== */
+        .chant-style-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            box-shadow: var(--shadow-inner), 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .style-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 252, 245, 0.8) 100%);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .style-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-md);
+            background: white;
+        }
+
+        .style-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .style-btn.active {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, rgba(123, 63, 0, 0.1) 0%, rgba(123, 63, 0, 0.05) 100%);
+            box-shadow: 0 0 0 3px rgba(123, 63, 0, 0.15), var(--shadow-sm);
+        }
+
+        .style-btn.locked {
+            opacity: 0.35;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        .style-btn.locked::after {
+            content: '🔒';
+            position: absolute;
+            font-size: 8px;
+            bottom: -2px;
+            right: -2px;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3));
+        }
+
+        .style-btn.special {
+            border-color: var(--color-gold);
+            background: linear-gradient(135deg, rgba(245, 200, 66, 0.15) 0%, rgba(255, 224, 102, 0.1) 100%);
+            box-shadow: var(--shadow-sm), 0 0 8px var(--color-gold-glow);
+        }
+
+        .style-btn.special:hover {
+            box-shadow: var(--shadow-md), 0 0 15px var(--color-gold-glow);
+            border-color: var(--color-gold-light);
+        }
+
+        .style-btn.special.active {
+            box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.25), var(--shadow-sm), 0 0 12px var(--color-gold-glow);
+        }
+
+        /* Muyu Style */
+        .chant-button.style-muyu {
+            width: 180px;
+            height: 120px;
+            border-radius: 50% 50% 45% 45%;
+            background: linear-gradient(180deg, #8B4513 0%, #5D2E0C 100%);
+        }
+
+        .chant-button.style-muyu .chant-icon {
+            font-size: 40px;
+        }
+
+        .muyu-stick {
+            position: absolute;
+            bottom: -30px;
+            font-size: 32px;
+            transition: transform 0.1s;
+        }
+
+        .muyu-stick.hitting {
+            transform: rotate(-30deg) translateY(-10px);
+        }
+
+        /* Beads Style */
+        .chant-button.style-beads {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            position: relative;
+        }
+
+        .beads-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bead {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #5D2E0C 100%);
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 2px 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease-out;
+        }
+
+        .beads-center {
+            font-size: 24px;
+            color: var(--color-primary);
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        /* Windchime Style */
+        .chant-button.style-windchime {
+            width: 200px;
+            height: 150px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            flex-direction: column;
+        }
+
+        .windchime-bar {
+            width: 120px;
+            height: 8px;
+            background: linear-gradient(90deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .windchime-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .windchime-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .windchime-string {
+            width: 2px;
+            height: 30px;
+            background: #666;
+        }
+
+        .windchime-bell {
+            font-size: 32px;
+            transition: transform 0.3s ease-in-out;
+            transform-origin: top center;
+        }
+
+        .windchime-bell.swing {
+            animation: swing 0.5s ease-in-out;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+
+        /* Bowl Style */
+        .chant-button.style-bowl {
+            width: 160px;
+            height: 100px;
+            border-radius: 10px 10px 50% 50%;
+            background: linear-gradient(180deg, #DAA520 0%, #B8860B 50%, #8B6914 100%);
+            position: relative;
+            overflow: visible;
+        }
+
+        .bowl-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bowl-wave.active {
+            animation: waveExpand 1s ease-out;
+        }
+
+        @keyframes waveExpand {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Wheel Style */
+        .chant-button.style-wheel {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700 0%, #DAA520 50%, #B8860B 100%);
+        }
+
+        .wheel-icon {
+            font-size: 80px;
+            transition: transform 0.3s ease-out;
+        }
+
+        .wheel-icon.spinning {
+            animation: spin 0.5s linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dragon Style */
+        .chant-button.style-dragon {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #4169E1 0%, #1E3A8A 100%);
+            position: relative;
+        }
+
+        .dragon-orb {
+            font-size: 60px;
+            transition: transform 0.3s, filter 0.3s;
+        }
+
+        .dragon-orb.charging {
+            animation: pulse-glow 0.5s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.3); }
+        }
+
+        .charge-bar {
+            position: absolute;
+            bottom: -20px;
+            width: 120px;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .charge-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4169E1, #FFD700);
+            transition: width 0.1s;
+        }
+
+        .chant-button.style-dragon.charging .dragon-orb {
+            animation: dragon-charge 0.3s ease-in-out infinite;
+        }
+
+        @keyframes dragon-charge {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #4169E1); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 25px #FFD700); }
+        }
+
+        .dragon-burst {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .dragon-burst.active {
+            animation: dragon-burst-anim 0.6s ease-out forwards;
+        }
+
+        @keyframes dragon-burst-anim {
+            0% { opacity: 1; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        /* Golden Style */
+        .chant-button.style-golden {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFD700 0%, #DAA520 40%, #8B6914 100%);
+            border: 4px solid #B8860B;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), 0 8px 0 #8B6914;
+            position: relative;
+            overflow: visible;
+        }
+
+        .golden-icon {
+            font-size: 60px;
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .golden-aura {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            animation: golden-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes golden-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.8; }
+        }
+
+        .golden-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .golden-particle {
+            position: absolute;
+            font-size: 14px;
+            animation: golden-rise 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes golden-rise {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            20% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-80px) scale(1); }
+        }
+
+        .golden-ring {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            animation: golden-ring-rotate 8s linear infinite;
+        }
+
+        @keyframes golden-ring-rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .golden-ring::before,
+        .golden-ring::after {
+            content: '✨';
+            position: absolute;
+            font-size: 16px;
+        }
+
+        .golden-ring::before {
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .golden-ring::after {
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ===== PARTICLES ===== */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: particleFly 0.8s ease-out forwards;
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* ===== TOAST ===== */
+        /* ===== TOAST - Refined Notifications ===== */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px) scale(0.95);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, rgba(45, 139, 78, 0.95) 0%, rgba(35, 110, 60, 0.95) 100%);
+            box-shadow: 0 4px 20px rgba(45, 139, 78, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, rgba(255, 160, 0, 0.95) 0%, rgba(230, 126, 0, 0.95) 100%);
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, rgba(229, 62, 62, 0.95) 0%, rgba(196, 30, 58, 0.95) 100%);
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 400px) {
+            .phone-frame {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            .notch {
+                display: none;
+            }
+
+            .screen-container {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="screen-container">
+
+            <!-- ===== BATTLE PAGE ===== -->
+            <div class="page active" id="page-battle">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-top">
+                        <div class="player-info">
+                            <span class="level-badge" id="player-level">Lv.1</span>
+                            <span class="player-title" id="player-title">初心者</span>
+                        </div>
+                        <div class="gold-display" onclick="showToast('前往商店購買裝備！', 'success')">
+                            <span>💰</span>
+                            <span class="gold-amount" id="gold-amount">0</span>
+                        </div>
+                    </div>
+                    <div class="exp-container">
+                        <div class="exp-bar">
+                            <div class="exp-fill" id="exp-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="exp-text" id="exp-text">0/100 EXP</span>
+                    </div>
+                </div>
+
+                <!-- Monster Area -->
+                <div class="monster-area">
+                    <div class="quick-icons">
+                        <div class="quick-icon" onclick="showToast('活動即將開始！', 'warning')">🔔</div>
+                        <div class="quick-icon" onclick="showToast('需要幫助嗎？', 'success')">❓</div>
+                    </div>
+
+                    <div class="monster-container">
+                        <div class="monster-emoji" id="monster-emoji">🐛</div>
+                        <div class="monster-name" id="monster-name">煩惱蟲</div>
+                        <div class="hp-container">
+                            <div class="hp-bar">
+                                <div class="hp-fill" id="hp-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="hp-text" id="hp-text">10/10 HP</div>
+                        </div>
+                        <div class="monster-dialogue">
+                            <div class="dialogue-text" id="dialogue-text">「你念不完的～」</div>
+                        </div>
+                    </div>
+
+                    <div class="damage-container" id="damage-container"></div>
+                </div>
+
+                <!-- Battle Area -->
+                <div class="battle-area">
+                    <!-- Style Selector -->
+                    <div class="chant-style-selector">
+                        <button class="style-btn active" data-style="bell" onclick="switchChantStyle('bell')" title="經典鈴鐺">🔔</button>
+                        <button class="style-btn" data-style="muyu" onclick="switchChantStyle('muyu')" title="木魚敲擊">🪵</button>
+                        <button class="style-btn" data-style="beads" onclick="switchChantStyle('beads')" title="念珠撥動">📿</button>
+                        <button class="style-btn" data-style="windchime" onclick="switchChantStyle('windchime')" title="風鈴輕搖">🎐</button>
+                        <button class="style-btn" data-style="bowl" onclick="switchChantStyle('bowl')" title="頌缽敲擊">🥁</button>
+                        <button class="style-btn" data-style="wheel" onclick="switchChantStyle('wheel')" title="法輪轉動">☸️</button>
+                        <button class="style-btn special" data-style="dragon" onclick="switchChantStyle('dragon')" title="龍珠蓄力（擊敗業障龍解鎖）">🐉</button>
+                        <button class="style-btn special" data-style="golden" onclick="switchChantStyle('golden')" title="金身法印（Lv.99 成佛解鎖）">👑</button>
+                    </div>
+
+                    <!-- Chant Button Container -->
+                    <div id="chant-button-container">
+                        <!-- Bell Style (Default) -->
+                        <div class="chant-button style-bell" id="chant-button" onclick="attack()">
+                            <span class="chant-icon">🔔</span>
+                            <span class="chant-text">念 經</span>
+                            <span class="chant-damage" id="attack-power">⚔️ -1 HP</span>
+                        </div>
+                    </div>
+
+                    <div class="total-chants">
+                        累計念經：<span class="chant-count" id="total-chants">0</span> 次
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SHOP PAGE ===== -->
+            <div class="page" id="page-shop">
+                <div class="page-header">
+                    <span class="page-title">🏪 商店</span>
+                    <div class="gold-display">
+                        <span>💰</span>
+                        <span class="gold-amount" id="shop-gold">0</span>
+                    </div>
+                </div>
+                <div class="shop-tabs">
+                    <div class="shop-tab active">裝備</div>
+                    <div class="shop-tab">道具</div>
+                    <div class="shop-tab">金幣</div>
+                </div>
+                <div class="shop-grid" id="shop-grid">
+                    <!-- Items will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- ===== INVENTORY PAGE ===== -->
+            <div class="page" id="page-inventory">
+                <div class="page-header">
+                    <span class="page-title">📦 背包</span>
+                </div>
+                <div class="inventory-header">
+                    <div class="attack-display">
+                        <span class="attack-label">當前攻擊力：</span>
+                        <span class="attack-value" id="total-attack">+1</span>
+                    </div>
+                </div>
+                <div class="shop-tabs">
+                    <div class="shop-tab active">裝備中</div>
+                    <div class="shop-tab">未裝備</div>
+                    <div class="shop-tab">道具</div>
+                </div>
+                <div class="inventory-list" id="inventory-list">
+                    <div class="section-title">── 已裝備 ──</div>
+                    <!-- Items will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- ===== ACHIEVEMENTS PAGE ===== -->
+            <div class="page" id="page-achievements">
+                <div class="page-header">
+                    <span class="page-title">🏆 成就</span>
+                    <span id="ach-count">0/10</span>
+                </div>
+                <div class="shop-tabs">
+                    <div class="shop-tab active">戰鬥</div>
+                    <div class="shop-tab">修行</div>
+                    <div class="shop-tab">特殊</div>
+                </div>
+                <div class="inventory-list" id="achievement-list">
+                    <!-- Achievements will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- ===== MORE PAGE ===== -->
+            <div class="page" id="page-more">
+                <div class="page-header">
+                    <span class="page-title">更多功能</span>
+                </div>
+                <div class="more-menu">
+                    <div class="menu-item" onclick="window.open('classic-chanting.html', '_blank')">
+                        <span class="menu-icon">📿</span>
+                        <span class="menu-label">經典修煉</span>
+                        <span class="menu-badge" style="background: var(--color-danger);">NEW</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('每日任務功能開發中', 'warning')">
+                        <span class="menu-icon">📋</span>
+                        <span class="menu-label">每日任務</span>
+                        <span class="menu-badge">3</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('排行榜功能開發中', 'warning')">
+                        <span class="menu-icon">🏅</span>
+                        <span class="menu-label">排行榜</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('迴向功德功能開發中', 'warning')">
+                        <span class="menu-icon">🙏</span>
+                        <span class="menu-label">迴向功德</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('連續登入功能開發中', 'warning')">
+                        <span class="menu-icon">📅</span>
+                        <span class="menu-label">連續登入</span>
+                        <span class="menu-badge" style="background: var(--color-gold); color: #333;">可領</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('設定功能開發中', 'warning')">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">設定</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showToast('歡迎提供意見！', 'success')">
+                        <span class="menu-icon">❓</span>
+                        <span class="menu-label">幫助與回饋</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB BAR ===== -->
+            <div class="tab-bar">
+                <div class="tab-item active" onclick="switchTab('battle')">
+                    <span class="tab-icon">⚔️</span>
+                    <span class="tab-label">戰鬥</span>
+                </div>
+                <div class="tab-item" onclick="switchTab('inventory')">
+                    <span class="tab-icon">📦</span>
+                    <span class="tab-label">背包</span>
+                </div>
+                <div class="tab-item" onclick="switchTab('achievements')">
+                    <span class="tab-icon">🏆</span>
+                    <span class="tab-label">成就</span>
+                    <span class="tab-badge" id="ach-badge" style="display: none;">0</span>
+                </div>
+                <div class="tab-item" onclick="switchTab('shop')">
+                    <span class="tab-icon">🏪</span>
+                    <span class="tab-label">商店</span>
+                </div>
+                <div class="tab-item" onclick="switchTab('more')">
+                    <span class="tab-icon">⋯</span>
+                    <span class="tab-label">更多</span>
+                    <span class="tab-badge">3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LEVEL UP MODAL ===== -->
+    <div class="modal-overlay" id="levelup-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">恭喜升級！</div>
+            </div>
+            <div class="modal-content">
+                <div class="level-up-display">
+                    <div class="new-level" id="new-level">Lv.2</div>
+                    <div class="new-title" id="new-title">初心者</div>
+                </div>
+                <div class="unlock-list" id="unlock-list" style="display: none;">
+                    <div class="unlock-item">
+                        <span>🔓</span>
+                        <span id="unlock-text">解鎖內容</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeLevelUp()">📤 分享</button>
+                <button class="btn btn-primary" onclick="closeLevelUp()">繼續修行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== OFFLINE MODAL ===== -->
+    <div class="modal-overlay" id="offline-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">🌙</div>
+                <div class="modal-title">離線修行報告</div>
+            </div>
+            <div class="modal-content">
+                <div class="offline-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">離線時間</span>
+                        <span class="stat-value">6 小時 23 分</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">自動念經</span>
+                        <span class="stat-value">11,484 次</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">擊敗怪物</span>
+                        <span class="stat-value">382 隻</span>
+                    </div>
+                </div>
+                <div class="reward-section">
+                    <div class="reward-row">
+                        <span class="reward-icon">💰</span>
+                        <span class="reward-text gold">獲得金幣：1,528</span>
+                    </div>
+                    <div class="reward-row">
+                        <span class="reward-icon">⭐</span>
+                        <span class="reward-text exp">獲得經驗：4,235</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions" style="flex-direction: column;">
+                <button class="btn btn-ad" onclick="closeOffline()">📺 觀看廣告獲得雙倍</button>
+                <button class="btn btn-primary" onclick="closeOffline()">✅ 領 取</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== GAME STATE =====
+        const gameState = {
+            level: 1,
+            exp: 0,
+            expToNext: 100,
+            gold: 0,
+            totalChants: 0,
+            attackPower: 1,
+            currentMonster: 0,
+            monsterHp: 10,
+            equippedItems: [],
+            ownedItems: [],
+            achievements: {
+                firstKill: false,
+                hundredKills: false,
+                thousandChants: false
+            },
+            kills: 0
+        };
+
+        // ===== MONSTERS DATA =====
+        const monsters = [
+            { name: '煩惱蟲', emoji: '🐛', hp: 10, exp: 5, gold: 3, dialogue: '「你念不完的～」' },
+            { name: '妄念鬼', emoji: '👻', hp: 30, exp: 15, gold: 10, dialogue: '「放棄吧！」' },
+            { name: '貪念鬼', emoji: '👹', hp: 80, exp: 40, gold: 30, dialogue: '「我要吃掉你的修行！」' },
+            { name: '嗔怒魔', emoji: '👺', hp: 200, exp: 100, gold: 80, dialogue: '「你惹怒我了！」' },
+            { name: '業障龍', emoji: '🐲', hp: 500, exp: 250, gold: 200, dialogue: '「千年業障，豈能輕易消除？」' }
+        ];
+
+        // ===== ITEMS DATA =====
+        const items = [
+            { id: 'lotus', name: '蓮花念珠', emoji: '🪷', attack: 1, price: 100, unlockLevel: 1 },
+            { id: 'bodhi', name: '菩提手串', emoji: '📿', attack: 3, price: 500, unlockLevel: 5 },
+            { id: 'bell', name: '金剛鈴', emoji: '🔔', attack: 10, price: 2000, unlockLevel: 10 },
+            { id: 'sutra', name: '心經卷軸', emoji: '📖', attack: 25, price: 5000, unlockLevel: 20 },
+            { id: 'wheel', name: '法輪', emoji: '☸️', attack: 100, price: 20000, unlockLevel: 35 }
+        ];
+
+        // ===== LEVEL DATA =====
+        const levelTitles = {
+            1: '初心者',
+            5: '修行者',
+            10: '念經人',
+            20: '虔誠者',
+            35: '覺悟者',
+            50: '悟道者',
+            99: '成佛'
+        };
+
+        // ===== FUNCTIONS =====
+
+        function attack() {
+            const btn = document.getElementById('chant-button');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+
+            // Shake monster
+            const monsterEmoji = document.getElementById('monster-emoji');
+            monsterEmoji.classList.add('shake');
+            setTimeout(() => monsterEmoji.classList.remove('shake'), 100);
+
+            // Show damage number
+            showDamageNumber(gameState.attackPower);
+
+            // Update stats
+            gameState.totalChants++;
+            gameState.monsterHp -= gameState.attackPower;
+
+            updateUI();
+            checkAchievements();
+
+            // Check monster defeat
+            if (gameState.monsterHp <= 0) {
+                defeatMonster();
+            }
+        }
+
+        function showDamageNumber(damage) {
+            const container = document.getElementById('damage-container');
+            const damageEl = document.createElement('div');
+            damageEl.className = 'damage-number';
+            damageEl.textContent = `-${damage}`;
+
+            // Random position
+            const x = 120 + Math.random() * 80;
+            const y = 80 + Math.random() * 40;
+            damageEl.style.left = `${x}px`;
+            damageEl.style.top = `${y}px`;
+
+            container.appendChild(damageEl);
+
+            setTimeout(() => damageEl.remove(), 600);
+        }
+
+        function defeatMonster() {
+            const monster = monsters[gameState.currentMonster];
+            const monsterEmoji = document.getElementById('monster-emoji');
+
+            // Defeat animation
+            monsterEmoji.classList.add('defeat');
+
+            // Add rewards
+            gameState.exp += monster.exp;
+            gameState.gold += monster.gold;
+            gameState.kills++;
+
+            // Show particles
+            createParticles();
+
+            // Check level up
+            while (gameState.exp >= gameState.expToNext) {
+                levelUp();
+            }
+
+            // Next monster
+            setTimeout(() => {
+                monsterEmoji.classList.remove('defeat');
+
+                // Random monster based on level
+                let maxMonster = 0;
+                if (gameState.level >= 5) maxMonster = 1;
+                if (gameState.level >= 10) maxMonster = 2;
+                if (gameState.level >= 20) maxMonster = 3;
+                if (gameState.level >= 35) maxMonster = 4;
+
+                gameState.currentMonster = Math.floor(Math.random() * (maxMonster + 1));
+                gameState.monsterHp = monsters[gameState.currentMonster].hp;
+
+                updateUI();
+            }, 600);
+        }
+
+        function createParticles() {
+            const container = document.getElementById('damage-container');
+            const emojis = ['✨', '⭐', '💰', '💫'];
+
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.fontSize = '20px';
+                particle.style.left = '160px';
+                particle.style.top = '100px';
+
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 60 + Math.random() * 40;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+
+                container.appendChild(particle);
+                setTimeout(() => particle.remove(), 800);
+            }
+        }
+
+        function levelUp() {
+            gameState.exp -= gameState.expToNext;
+            gameState.level++;
+            gameState.expToNext = Math.floor(100 * Math.pow(gameState.level, 1.5));
+
+            // Show level up modal
+            document.getElementById('new-level').textContent = `Lv.${gameState.level}`;
+            document.getElementById('new-title').textContent = getTitle(gameState.level);
+
+            // Check for unlocks
+            const unlockList = document.getElementById('unlock-list');
+            const unlockText = document.getElementById('unlock-text');
+
+            if (gameState.level === 5) {
+                unlockList.style.display = 'block';
+                unlockText.textContent = '區域 2：妄念鬼出沒';
+            } else if (gameState.level === 10) {
+                unlockList.style.display = 'block';
+                unlockText.textContent = '區域 3 + 商店解鎖';
+            } else {
+                unlockList.style.display = 'none';
+            }
+
+            document.getElementById('levelup-modal').classList.add('active');
+        }
+
+        function getTitle(level) {
+            let title = '初心者';
+            for (const [lv, t] of Object.entries(levelTitles)) {
+                if (level >= parseInt(lv)) title = t;
+            }
+            return title;
+        }
+
+        function closeLevelUp() {
+            document.getElementById('levelup-modal').classList.remove('active');
+            updateUI();
+        }
+
+        function closeOffline() {
+            document.getElementById('offline-modal').classList.remove('active');
+        }
+
+        function updateUI() {
+            // Player stats
+            document.getElementById('player-level').textContent = `Lv.${gameState.level}`;
+            document.getElementById('player-title').textContent = getTitle(gameState.level);
+            document.getElementById('gold-amount').textContent = gameState.gold.toLocaleString();
+            document.getElementById('shop-gold').textContent = gameState.gold.toLocaleString();
+
+            // EXP bar
+            const expPercent = (gameState.exp / gameState.expToNext) * 100;
+            document.getElementById('exp-fill').style.width = `${expPercent}%`;
+            document.getElementById('exp-text').textContent = `${gameState.exp}/${gameState.expToNext} EXP`;
+
+            // Monster
+            const monster = monsters[gameState.currentMonster];
+            document.getElementById('monster-emoji').textContent = monster.emoji;
+            document.getElementById('monster-name').textContent = monster.name;
+            document.getElementById('dialogue-text').textContent = monster.dialogue;
+
+            // HP bar
+            const hpPercent = (gameState.monsterHp / monster.hp) * 100;
+            document.getElementById('hp-fill').style.width = `${Math.max(0, hpPercent)}%`;
+            document.getElementById('hp-text').textContent = `${Math.max(0, gameState.monsterHp)}/${monster.hp} HP`;
+
+            // Attack power
+            document.getElementById('attack-power').textContent = `⚔️ -${gameState.attackPower} HP`;
+            document.getElementById('total-chants').textContent = gameState.totalChants.toLocaleString();
+
+            // Total attack in inventory
+            document.getElementById('total-attack').textContent = `+${gameState.attackPower}`;
+
+            // Update shop
+            renderShop();
+
+            // Update inventory
+            renderInventory();
+
+            // Update achievements
+            renderAchievements();
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const owned = gameState.ownedItems.includes(item.id);
+                const locked = gameState.level < item.unlockLevel;
+                const canAfford = gameState.gold >= item.price;
+
+                const div = document.createElement('div');
+                div.className = `shop-item ${locked ? 'locked' : ''} ${owned ? 'owned' : ''}`;
+
+                if (!locked && !owned) {
+                    div.onclick = () => buyItem(item);
+                }
+
+                div.innerHTML = `
+                    <span class="item-icon">${item.emoji}</span>
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-effect">攻擊 +${item.attack}</span>
+                    ${locked ? `<span class="item-lock">🔒 Lv.${item.unlockLevel} 解鎖</span>` :
+                      owned ? `<span class="item-owned">✓ 已購買</span>` :
+                      `<span class="item-price" style="color: ${canAfford ? 'var(--color-gold-dark)' : 'var(--color-danger)'}">💰 ${item.price}</span>`}
+                `;
+
+                grid.appendChild(div);
+            });
+        }
+
+        function buyItem(item) {
+            if (gameState.gold < item.price) {
+                showToast('金幣不足！', 'error');
+                return;
+            }
+
+            gameState.gold -= item.price;
+            gameState.ownedItems.push(item.id);
+            gameState.equippedItems.push(item.id);
+            gameState.attackPower += item.attack;
+
+            showToast(`成功購買 ${item.name}！`, 'success');
+            updateUI();
+        }
+
+        function renderInventory() {
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = '<div class="section-title">── 已裝備 ──</div>';
+
+            if (gameState.equippedItems.length === 0) {
+                list.innerHTML += `
+                    <div style="text-align: center; padding: 40px; color: var(--color-text-hint);">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📦</div>
+                        <div>背包是空的</div>
+                        <div style="font-size: 12px; margin-top: 8px;">前往商店購買裝備吧！</div>
+                    </div>
+                `;
+                return;
+            }
+
+            gameState.equippedItems.forEach(itemId => {
+                const item = items.find(i => i.id === itemId);
+                if (!item) return;
+
+                const div = document.createElement('div');
+                div.className = 'inventory-item equipped';
+                div.innerHTML = `
+                    <span class="inv-icon">${item.emoji}</span>
+                    <div class="inv-info">
+                        <div class="inv-name">${item.name}</div>
+                        <div class="inv-effect">攻擊 +${item.attack}</div>
+                    </div>
+                    <span style="color: var(--color-success);">✓ 裝備中</span>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function checkAchievements() {
+            if (!gameState.achievements.firstKill && gameState.kills >= 1) {
+                gameState.achievements.firstKill = true;
+                showToast('🏆 達成成就：初次降妖！', 'success');
+                updateAchievementBadge();
+            }
+            if (!gameState.achievements.hundredKills && gameState.kills >= 100) {
+                gameState.achievements.hundredKills = true;
+                showToast('🏆 達成成就：百妖斬！', 'success');
+                updateAchievementBadge();
+            }
+            if (!gameState.achievements.thousandChants && gameState.totalChants >= 1000) {
+                gameState.achievements.thousandChants = true;
+                showToast('🏆 達成成就：千次精進！', 'success');
+                updateAchievementBadge();
+            }
+        }
+
+        function updateAchievementBadge() {
+            let claimable = 0;
+            if (gameState.achievements.firstKill) claimable++;
+            if (gameState.achievements.hundredKills) claimable++;
+            if (gameState.achievements.thousandChants) claimable++;
+
+            const badge = document.getElementById('ach-badge');
+            if (claimable > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = claimable;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function renderAchievements() {
+            const list = document.getElementById('achievement-list');
+            list.innerHTML = '';
+
+            const achievementData = [
+                { id: 'firstKill', icon: '🗡️', name: '初次降妖', desc: '擊敗 1 隻怪物', reward: '10 金幣', progress: Math.min(gameState.kills, 1), target: 1 },
+                { id: 'hundredKills', icon: '💀', name: '百妖斬', desc: '擊敗 100 隻怪物', reward: '100 金幣', progress: Math.min(gameState.kills, 100), target: 100 },
+                { id: 'thousandChants', icon: '🔥', name: '千次精進', desc: '念經 1,000 次', reward: '200 金幣', progress: Math.min(gameState.totalChants, 1000), target: 1000 }
+            ];
+
+            achievementData.forEach(ach => {
+                const completed = gameState.achievements[ach.id];
+                const claimable = completed && ach.progress >= ach.target;
+
+                const div = document.createElement('div');
+                div.className = `achievement-item ${completed ? 'completed' : ''} ${claimable ? 'claimable' : ''}`;
+                div.innerHTML = `
+                    <span class="ach-icon">${ach.icon}</span>
+                    <div class="ach-info">
+                        <div class="ach-name">
+                            ${ach.name}
+                            ${completed ? '<span class="ach-check">✓</span>' : ''}
+                        </div>
+                        <div class="ach-desc">${ach.desc}</div>
+                        ${!completed ? `
+                            <div class="ach-progress">
+                                <div class="ach-progress-fill" style="width: ${(ach.progress / ach.target) * 100}%"></div>
+                            </div>
+                        ` : ''}
+                        <div class="ach-reward">獎勵：${ach.reward}</div>
+                    </div>
+                    ${claimable ? '<button class="ach-action" onclick="claimAchievement(\'' + ach.id + '\')">領取</button>' : ''}
+                    ${completed && !claimable ? '<span class="ach-claimed">已領取</span>' : ''}
+                `;
+                list.appendChild(div);
+            });
+
+            document.getElementById('ach-count').textContent = `${Object.values(gameState.achievements).filter(v => v).length}/3`;
+        }
+
+        function claimAchievement(id) {
+            const rewards = { firstKill: 10, hundredKills: 100, thousandChants: 200 };
+            gameState.gold += rewards[id];
+            showToast(`獲得 ${rewards[id]} 金幣！`, 'success');
+            updateAchievementBadge();
+            updateUI();
+        }
+
+        function switchTab(tab) {
+            // Update pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${tab}`).classList.add('active');
+
+            // Update tabs
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // ===== CHANT BUTTON STYLES =====
+        let currentStyle = 'bell';
+        let beadRotation = 0;
+        let chargeTimer = null;
+        let chargeLevel = 0;
+
+        const chantStyles = {
+            bell: {
+                html: `
+                    <div class="chant-button style-bell" id="chant-button" onclick="attack()">
+                        <span class="chant-icon">🔔</span>
+                        <span class="chant-text">念 經</span>
+                        <span class="chant-damage" id="attack-power">⚔️ -${gameState.attackPower} HP</span>
+                    </div>
+                `,
+                attack: defaultAttack
+            },
+            muyu: {
+                html: `
+                    <div class="chant-button style-muyu" id="chant-button" onclick="muyuAttack()">
+                        <span class="chant-icon">🪵</span>
+                        <span class="chant-text">敲擊</span>
+                        <span class="chant-damage" id="attack-power">⚔️ -${gameState.attackPower} HP</span>
+                        <span class="muyu-stick" id="muyu-stick">🥢</span>
+                    </div>
+                `,
+                attack: muyuAttack
+            },
+            beads: {
+                html: `
+                    <div class="chant-button style-beads" id="chant-button" onclick="beadsAttack()">
+                        <div class="beads-ring" id="beads-ring"></div>
+                        <span class="beads-center" id="beads-count">撥珠</span>
+                    </div>
+                `,
+                attack: beadsAttack,
+                init: initBeads
+            },
+            windchime: {
+                html: `
+                    <div class="chant-button style-windchime" id="chant-button">
+                        <div class="windchime-bar"></div>
+                        <div class="windchime-group">
+                            <div class="windchime-item" onclick="windchimeAttack(0)">
+                                <div class="windchime-string"></div>
+                                <span class="windchime-bell" id="wc-0">🎐</span>
+                            </div>
+                            <div class="windchime-item" onclick="windchimeAttack(1)">
+                                <div class="windchime-string"></div>
+                                <span class="windchime-bell" id="wc-1">🔔</span>
+                            </div>
+                            <div class="windchime-item" onclick="windchimeAttack(2)">
+                                <div class="windchime-string"></div>
+                                <span class="windchime-bell" id="wc-2">🎐</span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                attack: windchimeAttack
+            },
+            bowl: {
+                html: `
+                    <div class="chant-button style-bowl" id="chant-button" onclick="bowlAttack()">
+                        <span class="chant-icon">🥁</span>
+                        <span class="chant-text" style="font-size: 14px;">敲擊頌缽</span>
+                        <div class="bowl-wave" id="bowl-wave"></div>
+                    </div>
+                `,
+                attack: bowlAttack
+            },
+            wheel: {
+                html: `
+                    <div class="chant-button style-wheel" id="chant-button" onclick="wheelAttack()">
+                        <span class="wheel-icon" id="wheel-icon">☸️</span>
+                    </div>
+                `,
+                attack: wheelAttack
+            },
+            dragon: {
+                html: `
+                    <div class="chant-button style-dragon" id="chant-button"
+                         onmousedown="startDragonCharge()"
+                         onmouseup="releaseDragonCharge()"
+                         onmouseleave="releaseDragonCharge()"
+                         ontouchstart="startDragonCharge()"
+                         ontouchend="releaseDragonCharge()">
+                        <span class="dragon-orb" id="dragon-orb">🐉</span>
+                        <div class="dragon-burst" id="dragon-burst">💥</div>
+                        <div class="charge-bar">
+                            <div class="charge-fill" id="charge-fill"></div>
+                        </div>
+                    </div>
+                `,
+                attack: dragonAttack
+            },
+            golden: {
+                html: `
+                    <div class="chant-button style-golden" id="chant-button" onclick="goldenAttack()">
+                        <div class="golden-aura"></div>
+                        <div class="golden-ring" style="top: 50%; left: 50%;"></div>
+                        <span class="golden-icon" id="golden-icon">🙏</span>
+                        <div class="golden-particles" id="golden-particles"></div>
+                    </div>
+                `,
+                attack: goldenAttack,
+                init: initGolden
+            }
+        };
+
+        function switchChantStyle(style) {
+            currentStyle = style;
+
+            // Update selector UI
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.style === style);
+            });
+
+            // Render new button
+            const container = document.getElementById('chant-button-container');
+            container.innerHTML = chantStyles[style].html;
+
+            // Init if needed
+            if (chantStyles[style].init) {
+                chantStyles[style].init();
+            }
+
+            // Update damage display
+            const dmgEl = document.getElementById('attack-power');
+            if (dmgEl) {
+                dmgEl.textContent = `⚔️ -${gameState.attackPower} HP`;
+            }
+
+            showToast(`切換至${getStyleName(style)}`, 'success');
+        }
+
+        function getStyleName(style) {
+            const names = {
+                bell: '經典鈴鐺',
+                muyu: '木魚敲擊',
+                beads: '念珠撥動',
+                windchime: '風鈴輕搖',
+                bowl: '頌缽敲擊',
+                wheel: '法輪轉動',
+                dragon: '龍珠蓄力',
+                golden: '金身法印'
+            };
+            return names[style] || style;
+        }
+
+        function defaultAttack() {
+            const btn = document.getElementById('chant-button');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+            doAttack();
+        }
+
+        function muyuAttack() {
+            const btn = document.getElementById('chant-button');
+            const stick = document.getElementById('muyu-stick');
+
+            btn.classList.add('pressed');
+            stick.classList.add('hitting');
+
+            setTimeout(() => {
+                btn.classList.remove('pressed');
+                stick.classList.remove('hitting');
+            }, 100);
+
+            doAttack();
+        }
+
+        function initBeads() {
+            const ring = document.getElementById('beads-ring');
+            ring.innerHTML = '';
+
+            const beadCount = 18;
+            const radius = 70;
+
+            for (let i = 0; i < beadCount; i++) {
+                const angle = (i / beadCount) * Math.PI * 2 - Math.PI / 2;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+
+                const bead = document.createElement('div');
+                bead.className = 'bead';
+                bead.style.transform = `translate(${x}px, ${y}px)`;
+                bead.dataset.index = i;
+                ring.appendChild(bead);
+            }
+        }
+
+        function beadsAttack() {
+            beadRotation += (360 / 18);
+
+            const beads = document.querySelectorAll('.bead');
+            beads.forEach((bead, i) => {
+                const angle = ((i / 18) * 360 + beadRotation) * (Math.PI / 180) - Math.PI / 2;
+                const radius = 70;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                bead.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            // Update counter (108 cycle)
+            const count = gameState.totalChants % 108 + 1;
+            document.getElementById('beads-count').textContent = count;
+
+            // Full round bonus
+            if (count === 108) {
+                showToast('🙏 圓滿！經驗 +10%', 'success');
+            }
+
+            doAttack();
+        }
+
+        function windchimeAttack(index) {
+            const bell = document.getElementById(`wc-${index}`);
+            bell.classList.add('swing');
+            setTimeout(() => bell.classList.remove('swing'), 500);
+
+            // Chain reaction
+            setTimeout(() => {
+                const prev = document.getElementById(`wc-${(index + 2) % 3}`);
+                if (prev) {
+                    prev.classList.add('swing');
+                    setTimeout(() => prev.classList.remove('swing'), 500);
+                }
+            }, 100);
+
+            doAttack();
+        }
+
+        function bowlAttack() {
+            const btn = document.getElementById('chant-button');
+            const wave = document.getElementById('bowl-wave');
+
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 100);
+
+            // Create wave effect
+            const newWave = wave.cloneNode();
+            newWave.classList.add('active');
+            wave.parentNode.appendChild(newWave);
+            setTimeout(() => newWave.remove(), 1000);
+
+            doAttack();
+        }
+
+        function wheelAttack() {
+            const wheel = document.getElementById('wheel-icon');
+            wheel.classList.add('spinning');
+            setTimeout(() => wheel.classList.remove('spinning'), 500);
+
+            doAttack();
+        }
+
+        // Dragon style - charge attack
+        let dragonCharging = false;
+        let dragonChargeStart = 0;
+        let dragonChargeInterval = null;
+
+        function startDragonCharge() {
+            dragonCharging = true;
+            dragonChargeStart = Date.now();
+
+            const btn = document.getElementById('chant-button');
+            const orb = document.getElementById('dragon-orb');
+            btn.classList.add('charging');
+
+            // Update charge bar
+            dragonChargeInterval = setInterval(() => {
+                const elapsed = (Date.now() - dragonChargeStart) / 1000;
+                const chargePercent = Math.min(elapsed / 2, 1) * 100;
+                document.getElementById('charge-fill').style.width = `${chargePercent}%`;
+
+                // Change orb appearance based on charge level
+                if (elapsed < 0.5) {
+                    orb.textContent = '🐉';
+                } else if (elapsed < 1) {
+                    orb.textContent = '🔮';
+                } else if (elapsed < 2) {
+                    orb.textContent = '💎';
+                } else {
+                    orb.textContent = '⚡';
+                }
+            }, 50);
+        }
+
+        function releaseDragonCharge() {
+            if (!dragonCharging) return;
+            dragonCharging = false;
+
+            clearInterval(dragonChargeInterval);
+
+            const elapsed = (Date.now() - dragonChargeStart) / 1000;
+            let multiplier = 1;
+            let effectName = '普通攻擊';
+
+            if (elapsed < 0.5) {
+                multiplier = 1;
+                effectName = '普通攻擊';
+            } else if (elapsed < 1) {
+                multiplier = 2;
+                effectName = '能量波動';
+            } else if (elapsed < 2) {
+                multiplier = 3;
+                effectName = '龍息攻擊';
+            } else {
+                multiplier = 5;
+                effectName = '龍魂爆發！';
+            }
+
+            // Reset charge bar
+            document.getElementById('charge-fill').style.width = '0%';
+            document.getElementById('dragon-orb').textContent = '🐉';
+
+            const btn = document.getElementById('chant-button');
+            btn.classList.remove('charging');
+
+            // Show burst effect
+            const burst = document.getElementById('dragon-burst');
+            burst.classList.add('active');
+            setTimeout(() => burst.classList.remove('active'), 600);
+
+            // Perform attack with multiplier
+            dragonAttack(multiplier, effectName);
+        }
+
+        function dragonAttack(multiplier = 1, effectName = '') {
+            const damage = gameState.attackPower * multiplier;
+
+            // Monster shake
+            const monsterEmoji = document.getElementById('monster-emoji');
+            monsterEmoji.classList.add('shake');
+            setTimeout(() => monsterEmoji.classList.remove('shake'), 100);
+
+            // Show damage with effect name
+            showDamageNumber(damage);
+            if (multiplier > 1) {
+                showToast(`${effectName} ${multiplier}x 傷害！`, 'success');
+            }
+
+            // Update stats
+            gameState.totalChants++;
+            gameState.monsterHp -= damage;
+
+            updateUI();
+            checkAchievements();
+
+            if (gameState.monsterHp <= 0) {
+                defeatMonster();
+            }
+        }
+
+        // Golden style - blessed attack
+        let goldenParticleInterval = null;
+
+        function initGolden() {
+            // Create floating particles
+            const container = document.getElementById('golden-particles');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'golden-particle';
+                particle.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+                particle.style.left = `${20 + Math.random() * 60}%`;
+                particle.style.top = `${50 + Math.random() * 30}%`;
+                particle.style.animationDelay = `${i * 0.3}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        function goldenAttack() {
+            const btn = document.getElementById('chant-button');
+            const icon = document.getElementById('golden-icon');
+
+            btn.classList.add('pressed');
+            icon.style.transform = 'scale(1.2)';
+
+            setTimeout(() => {
+                btn.classList.remove('pressed');
+                icon.style.transform = 'scale(1)';
+            }, 150);
+
+            // Golden has permanent +10% damage bonus
+            const bonusDamage = Math.ceil(gameState.attackPower * 1.1);
+
+            // Monster shake with golden effect
+            const monsterEmoji = document.getElementById('monster-emoji');
+            monsterEmoji.classList.add('shake');
+            monsterEmoji.style.filter = 'drop-shadow(0 0 10px gold)';
+            setTimeout(() => {
+                monsterEmoji.classList.remove('shake');
+                monsterEmoji.style.filter = '';
+            }, 200);
+
+            // Show golden damage
+            showGoldenDamageNumber(bonusDamage);
+
+            // Update stats
+            gameState.totalChants++;
+            gameState.monsterHp -= bonusDamage;
+
+            updateUI();
+            checkAchievements();
+
+            if (gameState.monsterHp <= 0) {
+                defeatMonster();
+            }
+        }
+
+        function showGoldenDamageNumber(damage) {
+            const container = document.getElementById('damage-container');
+            const damageEl = document.createElement('div');
+            damageEl.className = 'damage-number';
+            damageEl.textContent = `-${damage}`;
+            damageEl.style.color = '#FFD700';
+            damageEl.style.textShadow = '0 0 10px gold, 2px 2px 0 #8B6914';
+
+            const x = 120 + Math.random() * 80;
+            const y = 80 + Math.random() * 40;
+            damageEl.style.left = `${x}px`;
+            damageEl.style.top = `${y}px`;
+
+            container.appendChild(damageEl);
+            setTimeout(() => damageEl.remove(), 600);
+        }
+
+        function doAttack() {
+            // Monster shake
+            const monsterEmoji = document.getElementById('monster-emoji');
+            monsterEmoji.classList.add('shake');
+            setTimeout(() => monsterEmoji.classList.remove('shake'), 100);
+
+            // Show damage
+            showDamageNumber(gameState.attackPower);
+
+            // Update stats
+            gameState.totalChants++;
+            gameState.monsterHp -= gameState.attackPower;
+
+            updateUI();
+            checkAchievements();
+
+            // Check defeat
+            if (gameState.monsterHp <= 0) {
+                defeatMonster();
+            }
+        }
+
+        // ===== INIT =====
+        updateUI();
+
+        // Show offline modal after 1 second (demo)
+        // setTimeout(() => {
+        //     document.getElementById('offline-modal').classList.add('active');
+        // }, 1000);
+    </script>
+</body>
+</html>
